@@ -5,7 +5,7 @@ import json
 import os
 import re
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -24,9 +24,7 @@ class PinLookupError(Exception):
 
 
 @dataclass(frozen=True)
-class Pins:
-    # The base image, as tag@digest, such as "debian:13.8-slim@sha256:...".
-    debian_image: str
+class PythonPins:
     uv_version: str
     python_version: str
     pytest_version: str
@@ -36,6 +34,14 @@ class Pins:
     checkout_version: str
     setup_uv_version: str
     cache_version: str
+
+
+@dataclass(frozen=True)
+class Pins:
+    # The base image, as tag@digest, such as "debian:13.8-slim@sha256:...".
+    debian_image: str
+    # This is None unless the project uses Python.
+    python: PythonPins | None = None
 
 
 def fetch_json(url: str) -> Any:
@@ -88,15 +94,18 @@ def python_version(fetch: FetchJson, today: datetime.date | None = None) -> str:
     raise PinLookupError('found no released Python version')
 
 
-def lookup_pins(fetch: FetchJson = fetch_json) -> Pins:
-    return Pins(
-        debian_image=debian_image(fetch),
-        uv_version=pypi_version('uv', fetch),
-        python_version=python_version(fetch),
-        pytest_version=pypi_version('pytest', fetch),
-        ruff_version=pypi_version('ruff', fetch),
-        ty_version=pypi_version('ty', fetch),
-        checkout_version=github_release_tag('actions/checkout', fetch),
-        setup_uv_version=github_release_tag('astral-sh/setup-uv', fetch),
-        cache_version=github_release_tag('actions/cache', fetch),
-    )
+def lookup_pins(features: Sequence[str], fetch: FetchJson = fetch_json) -> Pins:
+    """Look up only the versions that the selected features pin."""
+    python = None
+    if 'python' in features:
+        python = PythonPins(
+            uv_version=pypi_version('uv', fetch),
+            python_version=python_version(fetch),
+            pytest_version=pypi_version('pytest', fetch),
+            ruff_version=pypi_version('ruff', fetch),
+            ty_version=pypi_version('ty', fetch),
+            checkout_version=github_release_tag('actions/checkout', fetch),
+            setup_uv_version=github_release_tag('astral-sh/setup-uv', fetch),
+            cache_version=github_release_tag('actions/cache', fetch),
+        )
+    return Pins(debian_image=debian_image(fetch), python=python)

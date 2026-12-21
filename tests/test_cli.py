@@ -9,7 +9,7 @@ from tests.test_generate import PINS
 
 @pytest.fixture(autouse=True)
 def fake_pins(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(cli.pins, 'lookup_pins', lambda: PINS)
+    monkeypatch.setattr(cli.pins, 'lookup_pins', lambda features: PINS)
 
 
 def test_creates_python_project(

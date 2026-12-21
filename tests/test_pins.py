@@ -30,10 +30,23 @@ def fake_fetch(url: str) -> Any:
 
 
 def test_lookup_pins() -> None:
-    result = pins.lookup_pins(fake_fetch)
+    result = pins.lookup_pins(['python'], fake_fetch)
     assert result.debian_image == 'debian:13.10-slim@sha256:1310'
-    assert result.uv_version == 'uv-1.0'
-    assert result.checkout_version == 'vcheckout'
+    assert result.python is not None
+    assert result.python.uv_version == 'uv-1.0'
+    assert result.python.checkout_version == 'vcheckout'
+
+
+def test_lookup_pins_for_base_only_fetches_just_the_image() -> None:
+    urls: list[str] = []
+
+    def recording_fetch(url: str) -> Any:
+        urls.append(url)
+        return fake_fetch(url)
+
+    result = pins.lookup_pins([], recording_fetch)
+    assert result.python is None
+    assert urls == [pins.DEBIAN_TAGS_URL]
 
 
 def test_python_version_ignores_unreleased() -> None:

@@ -60,19 +60,22 @@ def _values(params: Params, features: Sequence[str]) -> dict[str, str]:
         'DEFAULT_BRANCH': params.default_branch,
     }
     if 'python' in features:
-        uv_major, uv_minor = pins.uv_version.split('.')[:2]
+        python = pins.python
+        if python is None:
+            raise ValueError('the Python feature needs the Python pins')
+        uv_major, uv_minor = python.uv_version.split('.')[:2]
         values |= {
             'PACKAGE_NAME': package_name(params.project_name),
-            'UV_VERSION': pins.uv_version,
+            'UV_VERSION': python.uv_version,
             'UV_NEXT_MINOR': f'{uv_major}.{int(uv_minor) + 1}.0',
-            'PYTHON_VERSION': pins.python_version,
-            'PYTHON_MINOR': '.'.join(pins.python_version.split('.')[:2]),
-            'PYTEST_VERSION': pins.pytest_version,
-            'RUFF_VERSION': pins.ruff_version,
-            'TY_VERSION': pins.ty_version,
-            'CHECKOUT_VERSION': pins.checkout_version,
-            'SETUP_UV_VERSION': pins.setup_uv_version,
-            'CACHE_VERSION': pins.cache_version,
+            'PYTHON_VERSION': python.python_version,
+            'PYTHON_MINOR': '.'.join(python.python_version.split('.')[:2]),
+            'PYTEST_VERSION': python.pytest_version,
+            'RUFF_VERSION': python.ruff_version,
+            'TY_VERSION': python.ty_version,
+            'CHECKOUT_VERSION': python.checkout_version,
+            'SETUP_UV_VERSION': python.setup_uv_version,
+            'CACHE_VERSION': python.cache_version,
         }
     return values
 

@@ -7,20 +7,22 @@ from pathlib import Path
 import pytest
 
 from new_project import generate
-from new_project.pins import Pins
+from new_project.pins import Pins, PythonPins
 
 REPO = Path(__file__).parent.parent
 
 PINS = Pins(
     debian_image='debian:13.8-slim@sha256:abc',
-    uv_version='0.14.0',
-    python_version='3.15.3',
-    pytest_version='9.2.0',
-    ruff_version='0.17.8',
-    ty_version='1.5.0',
-    checkout_version='v7.0.1',
-    setup_uv_version='v10.4.2',
-    cache_version='v6.1.0',
+    python=PythonPins(
+        uv_version='0.14.0',
+        python_version='3.15.3',
+        pytest_version='9.2.0',
+        ruff_version='0.17.8',
+        ty_version='1.5.0',
+        checkout_version='v7.0.1',
+        setup_uv_version='v10.4.2',
+        cache_version='v6.1.0',
+    ),
 )
 PARAMS = generate.Params('my-project', 'my-container', PINS)
 
@@ -33,6 +35,17 @@ def test_base_only_has_no_python() -> None:
     assert 'FROM debian:13.8-slim@sha256:abc' in files['.devcontainer/Dockerfile']
     assert 'UV_VERSION' not in files['.devcontainer/Dockerfile']
     assert 'Python' not in files['CLAUDE.md']
+
+
+def test_base_only_needs_no_python_pins() -> None:
+    params = generate.Params('my-project', 'my-container', Pins('debian:13-slim@x'))
+    assert 'scripts/exec.bash' in generate.render([], params)
+
+
+def test_python_without_python_pins_is_an_error() -> None:
+    params = generate.Params('my-project', 'my-container', Pins('debian:13-slim@x'))
+    with pytest.raises(ValueError):
+        generate.render(['python'], params)
 
 
 def test_python_files() -> None:

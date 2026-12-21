@@ -95,7 +95,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if 'python' in features:
             names.package_name(project_name)
         print('Looking up the latest versions...', file=sys.stderr)
-        latest = pins.lookup_pins()
+        latest = pins.lookup_pins(features)
         files = generate.render(
             features,
             generate.Params(project_name, container_name, latest, default_branch),

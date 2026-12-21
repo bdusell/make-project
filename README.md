@@ -33,6 +33,7 @@ The first time you run Claude Code, log in with `/login`. The login is stored in
 | `scripts/ensure_container.bash` | Create and start the container if needed (`--rebuild`, `--recreate`). |
 | `scripts/ensure_venv.bash` | Create or update `.venv` with `uv sync`. |
 | `scripts/exec.bash` | Run any command in the container. |
+| `scripts/check_format.bash` | Check that Python files are formatted with ruff. |
 | `scripts/shell.bash` | Open a bash shell in the container. |
 | `scripts/venv_shell.bash` | Open a bash shell with the virtual environment active. |
 
@@ -52,6 +53,18 @@ The container name defaults to `my-container`; change `CONTAINER_NAME` in `scrip
   `bash scripts/ensure_container.bash --rebuild --recreate`. The Dockerfile says why each package is there.
 - **Python packages:** Use `uv add <package>` (or `uv add --dev <package>`) inside the container. This updates
   `pyproject.toml` and `uv.lock`, and installs into `.venv`. No rebuild is needed.
+
+## Formatting
+
+Python code is formatted with [ruff](https://docs.astral.sh/ruff/) (configured in `ruff.toml`). To format it
+by hand, run `bash scripts/exec.bash uv run ruff format`. Formatting is also enforced automatically in four places:
+
+- **Claude Code:** A hook in `.claude/settings.json` runs `ruff format` on the project after every edit Claude makes.
+- **VS Code:** The dev container installs the Ruff extension and formats Python files on save.
+- **Git:** `.githooks/pre-commit` rejects a commit if any staged Python file is not formatted. It checks the
+  working-tree copy of each file. Enable it once per clone with `git config core.hooksPath .githooks`. It works both
+  on the host and inside the container.
+- **GitHub Actions:** The test workflow runs `ruff format --check`.
 
 ## State
 

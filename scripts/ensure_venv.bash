@@ -17,10 +17,4 @@ if [[ $# -gt 0 ]]; then
   esac
 fi
 
-scripts_dir=$(dirname -- "${BASH_SOURCE[0]}")
-if [[ -n ${INSIDE_CONTAINER:-} ]]; then
-  cd -- "$scripts_dir"/..
-  uv sync
-else
-  exec bash "$scripts_dir"/exec.bash uv sync
-fi
+exec bash "$(dirname -- "${BASH_SOURCE[0]}")"/exec.bash uv sync

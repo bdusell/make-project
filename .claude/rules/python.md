@@ -5,6 +5,7 @@ paths:
 
 # Python conventions
 
-- Use single quotes for string literals (`'hello'`, not `"hello"`).
+- Formatting preferences, such as the quote style, are defined only in `ruff.toml`.
 - Add type annotations to every function so the code can be type-checked, including tests (`def test_x() -> None:`).
 - Write comments as full sentences, not fragments.
+- Code is formatted with ruff (`uv run ruff format`); a hook formats the project after each edit.

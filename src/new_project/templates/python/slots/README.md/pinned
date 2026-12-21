@@ -1,2 +1,2 @@
-- `UV_VERSION` in `.devcontainer/Dockerfile` pins uv. The Python version is pinned in `.python-version`, and the
-  dependency versions in `uv.lock`.
+- `UV_VERSION` in `.devcontainer/Dockerfile` pins uv. The Python version is pinned in
+  `.python-version`, and the dependency versions in `uv.lock`.

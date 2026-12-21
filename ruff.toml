@@ -1,5 +1,12 @@
+line-length = 88
+
 # The templates contain placeholders, so they are not valid Python.
 extend-exclude = ["src/new_project/templates"]
+force-exclude = true
+
+[lint]
+# E501 reports lines longer than line-length, including docstrings and comments.
+extend-select = ["E501"]
 
 [format]
 quote-style = "single"

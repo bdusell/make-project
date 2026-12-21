@@ -1,4 +1,5 @@
-# Settings and helpers shared by the scripts. Sourced by them; not meant to be run directly.
+# Settings and helpers shared by the scripts. Sourced by them; not meant to be run
+# directly.
 
 SCRIPTS_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 PROJECT_DIR=$(dirname -- "$SCRIPTS_DIR")
@@ -20,7 +21,8 @@ run_in_container() {
   if [[ $here == "$PROJECT_DIR" || $here == "$PROJECT_DIR"/* ]]; then
     workdir=/workspace${here#"$PROJECT_DIR"}
   fi
-  # Without these, docker exec sets TERM=xterm and omits COLORTERM, so programs fall back to a limited palette.
+  # Without these, docker exec sets TERM=xterm and omits COLORTERM, so programs fall
+  # back to a limited palette.
   local -a flags=(--interactive --workdir "$workdir" --env TERM --env COLORTERM)
   if [[ -t 0 && -t 1 ]]; then
     flags+=(--tty)
@@ -30,6 +32,7 @@ run_in_container() {
     docker exec "${flags[@]}" "$CONTAINER_NAME" "$@"
   else
     # This fallback applies the host's current umask to each command.
-    docker exec "${flags[@]}" "$CONTAINER_NAME" sh -c 'umask "$0"; exec "$@"' "$(umask)" "$@"
+    docker exec "${flags[@]}" "$CONTAINER_NAME" \
+      sh -c 'umask "$0"; exec "$@"' "$(umask)" "$@"
   fi
 }

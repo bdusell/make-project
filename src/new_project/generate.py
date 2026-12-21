@@ -1,17 +1,19 @@
 """Render a project from the template fragments of the selected features.
 
-The templates are in `templates/<feature>/`, and every feature has some of these directories:
+The templates are in `templates/<feature>/`, and every feature has some of these
+directories:
 
-- `files/`: files copied into the project. They may contain slots (see below). A `.tmpl` suffix on a file name
-  is dropped.
-- `slots/<path>/<slot>`: text inserted into the file `<path>` of an earlier feature, in place of the line
-  `@@SLOT:<slot>@@`.
-- `json/<path>`: JSON fragments merged into one JSON file. Full-line `//` comments at the top of the first
-  fragment are kept as a header.
-- `lines/<path>`: lines appended to a file that is a list of lines, such as `.gitignore`.
+- `files/`: files copied into the project. They may contain slots (see below). A
+  `.tmpl` suffix on a file name is dropped.
+- `slots/<path>/<slot>`: text inserted into the file `<path>` of an earlier feature,
+  in place of the line `@@SLOT:<slot>@@`.
+- `json/<path>`: JSON fragments merged into one JSON file. Full-line `//` comments at
+  the top of the first fragment are kept as a header.
+- `lines/<path>`: lines appended to a file that is a list of lines, such as
+  `.gitignore`.
 
-The text `@@NAME@@` is replaced by the parameter NAME, in file contents and in paths. The `base` feature always
-comes first.
+The text `@@NAME@@` is replaced by the parameter NAME, in file contents and in paths.
+The `base` feature always comes first.
 """
 
 import json
@@ -31,10 +33,12 @@ LANGUAGES = ('python',)
 # Directories that tools leave behind and that are not templates.
 CACHE_DIRS = frozenset({'__pycache__', '.ruff_cache', '.pytest_cache'})
 
-# Files that are a list of lines. If one already exists, the missing lines are appended to it.
+# Files that are a list of lines. If one already exists, the missing lines are
+# appended to it.
 LINE_FILES = frozenset({'.gitignore'})
 
-# JSON keys whose string values are shell commands that are joined when fragments set them all.
+# JSON keys whose string values are shell commands that are joined when fragments set
+# them all.
 COMMAND_KEYS = frozenset({'postCreateCommand'})
 
 
@@ -238,7 +242,7 @@ def is_executable(text: str) -> bool:
 
 
 def merge_lines(existing: str, new: str) -> str:
-    """Append the lines of `new` that are missing from `existing`, keeping blank lines and comments."""
+    """Append the lines of `new` that `existing` lacks, keeping blanks and comments."""
     have = {line for line in existing.splitlines() if line.strip()}
     additions = [
         line for line in new.splitlines() if not line.strip() or line not in have
@@ -261,7 +265,7 @@ def conflicts(files: Mapping[str, str], destination: Path) -> list[str]:
 
 
 def write(files: Mapping[str, str], destination: Path) -> None:
-    """Write the files. Line files that exist are merged with, and all other files are overwritten."""
+    """Write the files, merging into existing line files and overwriting the rest."""
     for path, text in files.items():
         target = destination / path
         target.parent.mkdir(parents=True, exist_ok=True)

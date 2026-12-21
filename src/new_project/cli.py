@@ -21,14 +21,16 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         nargs='?',
         default=Path('.'),
         type=Path,
-        help='The project directory. It is created if it does not exist. Default: the current directory.',
+        help='The project directory. It is created if it does not exist.'
+        ' Default: the current directory.',
     )
     parser.add_argument(
         '--python', action='store_true', help='Set up a Python project managed with uv.'
     )
     parser.add_argument(
         '--name',
-        help='The project name. Default: suggested from pyproject.toml, package.json, the README, or the directory name.',
+        help='The project name. Default: suggested from pyproject.toml,'
+        ' package.json, the README, or the directory name.',
     )
     parser.add_argument(
         '--container-name',
@@ -36,13 +38,15 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     )
     parser.add_argument(
         '--default-branch',
-        help='The branch the GitHub Actions workflow runs on for pushes. Default: the current branch if the directory'
-        f' is in a git repository, otherwise {git.DEFAULT_BRANCH}.',
+        help='The branch the GitHub Actions workflow runs on for pushes.'
+        ' Default: the current branch if the directory is in a git repository,'
+        f' otherwise {git.DEFAULT_BRANCH}.',
     )
     parser.add_argument(
         '--no-lock',
         action='store_true',
-        help='Do not run "uv lock" to create uv.lock, even if uv is installed. Only applies to --python.',
+        help='Do not run "uv lock" to create uv.lock, even if uv is installed.'
+        ' Only applies to --python.',
     )
     parser.add_argument(
         '--yes',
@@ -111,7 +115,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     generate.write(files, args.directory)
     print(
-        f'Created project {project_name!r} (container {container_name!r}) in {args.directory}.'
+        f'Created project {project_name!r} (container {container_name!r})'
+        f' in {args.directory}.'
     )
     locked = (
         'python' in features and not args.no_lock and lock.lock_project(args.directory)

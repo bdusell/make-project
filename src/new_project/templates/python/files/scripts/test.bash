@@ -7,8 +7,8 @@ Run the unit tests by running 'pytest' in the container. If any test fails, exit
 nonzero status.
 
 Arguments:
-  PYTEST_ARG...  Arguments passed to pytest, such as test files or options. If none are given,
-                 run all tests.
+  PYTEST_ARG...  Arguments passed to pytest, such as test files or options. If none
+                 are given, run all tests.
 
 Options:
   -h, --help  Show this message and exit. Only recognized as the first argument."

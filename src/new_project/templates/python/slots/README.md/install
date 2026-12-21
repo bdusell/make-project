@@ -1,2 +1,3 @@
-- **Python packages:** Use `uv add <package>` (or `uv add --dev <package>`) inside the container. This updates
-  `pyproject.toml` and `uv.lock`, and installs into `.venv`. No rebuild is needed.
+- **Python packages:** Use `uv add <package>` (or `uv add --dev <package>`) inside the
+  container. This updates `pyproject.toml` and `uv.lock`, and installs into `.venv`. No
+  rebuild is needed.

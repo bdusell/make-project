@@ -1,2 +1,8 @@
+line-length = 88
+
+[lint]
+# E501 reports lines longer than line-length, including docstrings and comments.
+extend-select = ["E501"]
+
 [format]
 quote-style = "single"

@@ -8,18 +8,23 @@ from pathlib import Path
 
 
 def normalize_name(raw: str) -> str:
-    """Turn a string into a name usable as a Docker container name and a Python project name."""
+    """Turn a string into a valid Docker container name and Python project name."""
     name = re.sub(r'[^a-z0-9_.-]+', '-', raw.strip().lower())
     name = re.sub(r'-{2,}', '-', name).strip('-_.')
     return name or 'project'
 
 
 def package_name(project_name: str) -> str:
-    """Return the Python import name for a project name, or raise ValueError if there is none."""
+    """Return the Python import name for a project name.
+
+    Raises:
+        ValueError: If the project name does not give a valid package name.
+    """
     name = re.sub(r'[-.]+', '_', project_name)
     if not name.isidentifier() or keyword.iskeyword(name):
         raise ValueError(
-            f'{project_name!r} does not give a valid Python package name ({name!r}); pass --name'
+            f'{project_name!r} does not give a valid Python package name ({name!r});'
+            ' pass --name'
         )
     return name
 
@@ -62,7 +67,7 @@ def _from_readme(directory: Path) -> str | None:
 
 
 def suggest_name(directory: Path) -> str:
-    """Suggest a project name from the project files in the directory, falling back to its name."""
+    """Suggest a project name from the files in the directory, or from its name."""
     for hint in (_from_pyproject, _from_package_json, _from_readme):
         found = hint(directory)
         if found:

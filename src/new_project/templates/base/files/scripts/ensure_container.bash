@@ -27,7 +27,9 @@ done
 bash "$SCRIPTS_DIR"/ensure_image.bash "${image_args[@]}"
 
 # This is an empty string if the container does not exist.
-state=$(docker inspect --format '{{.State.Status}}' "$CONTAINER_NAME" 2> /dev/null || true)
+state=$(
+  docker inspect --format '{{.State.Status}}' "$CONTAINER_NAME" 2> /dev/null || true
+)
 if $recreate && [[ -n $state ]]; then
   docker rm --force "$CONTAINER_NAME" > /dev/null
   state=
@@ -56,5 +58,6 @@ if [[ $container_image_id != "$current_image_id" ]]; then
 fi
 
 if [[ ! -d $PROJECT_DIR/.venv ]]; then
-  echo "Note: .venv does not exist yet. Create it by running: bash scripts/ensure_venv.bash" >&2
+  echo "Note: .venv does not exist yet. Create it by running:" \
+    "bash scripts/ensure_venv.bash" >&2
 fi

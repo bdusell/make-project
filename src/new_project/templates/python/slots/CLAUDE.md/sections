@@ -6,5 +6,5 @@ Use uv, not `pip`. The project's virtual environment is `/workspace/.venv`.
 - Remove one: `uv remove <package>`.
 - Run things in the environment: `uv run pytest`, `uv run python -m @@PACKAGE_NAME@@`.
 
-These commands update `pyproject.toml` and `uv.lock`; keep them in sync and commit them together. No rebuild is
-needed for Python packages.
+These commands update `pyproject.toml` and `uv.lock`; keep them in sync and commit them
+together. No rebuild is needed for Python packages.

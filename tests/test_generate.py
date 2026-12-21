@@ -59,7 +59,11 @@ def test_scripts_are_valid_bash(features: list[str], tmp_path: Path) -> None:
     for path, text in generate.render(features, PARAMS).items():
         if path.endswith('.bash') or text.startswith('#!/usr/bin/env bash'):
             result = subprocess.run(
-                ['bash', '-n'], input=text, text=True, capture_output=True
+                ['bash', '-n'],
+                input=text,
+                text=True,
+                capture_output=True,
+                check=False,
             )
             assert result.returncode == 0, f'{path}: {result.stderr}'
 

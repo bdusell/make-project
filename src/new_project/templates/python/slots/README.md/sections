@@ -21,6 +21,12 @@ Formatting is also enforced automatically in four places:
 edit Claude makes, `.githooks/pre-commit` runs it on staged Python files, and the test
 workflow runs it.
 
+## Shell script syntax
+
+`bash scripts/check_bash.bash` runs `bash -n` on every `.bash` file and every git hook,
+and reports syntax errors. `.githooks/pre-commit` runs it on staged scripts, and the
+test workflow runs it.
+
 ## Type checking
 
 Python code is type checked with [ty](https://docs.astral.sh/ty/) (configured in

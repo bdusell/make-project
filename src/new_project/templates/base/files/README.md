@@ -29,6 +29,7 @@ The first time you run Claude Code, log in with `/login`. The login is stored in
 | `scripts/ensure_image.bash` | Build the image if needed (`--rebuild` forces it). |
 | `scripts/ensure_container.bash` | Start the container (`--rebuild`, `--recreate`). |
 | `scripts/exec.bash` | Run any command in the container. |
+| `scripts/check_bash.bash` | Check the syntax of the bash scripts. |
 | `scripts/shell.bash` | Open a bash shell in the container. |
 @@SLOT:scripts@@
 

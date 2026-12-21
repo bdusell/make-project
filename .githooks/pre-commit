@@ -8,3 +8,9 @@ if [[ ${#files[@]} -gt 0 ]]; then
   bash scripts/check_lint.bash "${files[@]}"
   bash scripts/check_types.bash
 fi
+mapfile -t bash_files < <(
+  git diff --cached --name-only --diff-filter=ACMR -- '*.bash' '.githooks/*'
+)
+if [[ ${#bash_files[@]} -gt 0 ]]; then
+  bash scripts/check_bash.bash "${bash_files[@]}"
+fi

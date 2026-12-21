@@ -86,6 +86,7 @@ in `.claude-config/`.
 | `scripts/exec.bash` | Run any command in the container. |
 | `scripts/check_format.bash` | Check the formatting of Python files with ruff. |
 | `scripts/check_lint.bash` | Lint Python files with ruff, including line width. |
+| `scripts/check_bash.bash` | Check the syntax of the bash scripts. |
 | `scripts/check_types.bash` | Type check the project with ty. |
 | `scripts/shell.bash` | Open a bash shell in the container. |
 | `scripts/venv_shell.bash` | Open a bash shell with the virtual environment active. |
@@ -135,6 +136,12 @@ places also enforce the formatting automatically:
 `bash scripts/check_lint.bash`. A hook in `.claude/settings.json` runs it after every
 edit Claude makes, `.githooks/pre-commit` runs it on staged Python files, and the test
 workflow runs it.
+
+## Shell script syntax
+
+`bash scripts/check_bash.bash` runs `bash -n` on every `.bash` file and every git hook,
+and reports syntax errors. `.githooks/pre-commit` runs it on staged scripts, and the
+test workflow runs it.
 
 ## Type checking
 

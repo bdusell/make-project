@@ -39,5 +39,6 @@ jobs:
       - run: uv sync --locked
       - run: bash scripts/check_format.bash
       - run: bash scripts/check_lint.bash
+      - run: bash scripts/check_bash.bash
       - run: bash scripts/check_types.bash
       - run: bash scripts/test.bash

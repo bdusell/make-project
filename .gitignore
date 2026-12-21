@@ -1,0 +1,10 @@
+# State that lives in the bind-mounted project directory while using the container.
+.venv/
+.python/
+.uv-cache/
+.claude-config/
+
+.claude/**/*.local.json
+
+__pycache__/
+.pytest_cache/

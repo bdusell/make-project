@@ -53,11 +53,16 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument(
         '--force', action='store_true', help='Overwrite files that already exist.'
     )
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    for option in ('name', 'container_name', 'default_branch'):
+        value = getattr(args, option)
+        if value is not None and not value.strip():
+            parser.error(f'--{option.replace("_", "-")} cannot be empty.')
+    return args
 
 
 def choose_name(args: argparse.Namespace) -> str:
-    if args.name:
+    if args.name is not None:
         return names.normalize_name(args.name)
     suggestion = names.suggest_name(args.directory)
     if args.yes or not sys.stdin.isatty():
@@ -72,13 +77,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     args.directory.mkdir(parents=True, exist_ok=True)
 
     project_name = choose_name(args)
-    container_name = names.normalize_name(args.container_name or project_name)
-    in_repository = git.is_repository(args.directory)
-    default_branch = (
-        args.default_branch
-        or (git.current_branch(args.directory) if in_repository else None)
-        or git.DEFAULT_BRANCH
+    container_name = names.normalize_name(
+        args.container_name if args.container_name is not None else project_name
     )
+    in_repository = git.is_repository(args.directory)
+    default_branch = args.default_branch
+    if default_branch is None and in_repository:
+        default_branch = git.current_branch(args.directory)
+    if default_branch is None:
+        default_branch = git.DEFAULT_BRANCH
     try:
         if 'python' in features:
             names.package_name(project_name)

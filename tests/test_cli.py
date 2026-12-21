@@ -99,3 +99,14 @@ def test_lock_is_created_and_mentioned(
     assert cli.main([str(tmp_path), '--python', '--yes', '--force', '--no-lock']) == 0
     assert calls == [tmp_path]
     assert 'ensure_venv' in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('option', ['--name', '--container-name', '--default-branch'])
+@pytest.mark.parametrize('value', ['', '  '])
+def test_empty_option_is_an_error(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], option: str, value: str
+) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        cli.main([str(tmp_path), option, value])
+    assert exit_info.value.code == 2
+    assert f'{option} cannot be empty' in capsys.readouterr().err

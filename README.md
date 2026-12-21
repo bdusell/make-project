@@ -7,8 +7,26 @@ Dockerfile, and you rebuild the image.
 
 ## Generating a project
 
+The tool needs Python 3.11 or later, and installing it from GitHub needs `git`. Pick whichever way of running it
+suits you:
+
 ```bash
-uvx --from git+<this repository> new-project my-project --python
+# With uv, without installing anything. uv downloads a suitable Python if needed.
+uvx --from git+https://github.com/bdusell/new-project new-project my-project --python
+
+# With pipx, without installing anything.
+pipx run --spec git+https://github.com/bdusell/new-project new-project my-project --python
+
+# Install it once, then run it as many times as you like.
+uv tool install git+https://github.com/bdusell/new-project
+pipx install git+https://github.com/bdusell/new-project
+pip install git+https://github.com/bdusell/new-project   # Use a virtual environment.
+new-project my-project --python
+
+# From a clone, which is useful for working on the tool itself.
+git clone https://github.com/bdusell/new-project
+cd new-project
+uv run new-project ~/projects/my-project --python
 ```
 
 The tool always generates the Docker setup. Language flags add more: currently only `--python` (uv, ruff, ty, pytest, a

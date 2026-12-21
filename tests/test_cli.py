@@ -10,7 +10,6 @@ from tests.test_generate import PINS
 @pytest.fixture(autouse=True)
 def fake_pins(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(cli.pins, 'lookup_pins', lambda: PINS)
-    monkeypatch.setattr(cli.lock, 'lock_project', lambda directory: False)
 
 
 def test_creates_python_project(
@@ -20,7 +19,7 @@ def test_creates_python_project(
     assert cli.main([str(directory), '--python', '--yes']) == 0
     assert (directory / 'src/cool_app/__main__.py').exists()
     assert 'CONTAINER_NAME=cool-app' in (directory / 'scripts/config.bash').read_text()
-    assert 'ensure_venv' in capsys.readouterr().out
+    assert 'uv lock' in capsys.readouterr().out
 
 
 def test_base_only(tmp_path: Path) -> None:
@@ -86,19 +85,12 @@ def test_default_branch_option(tmp_path: Path) -> None:
     assert workflow_branches(tmp_path) == 'branches: [dev]'
 
 
-def test_lock_is_created_and_mentioned(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+def test_next_steps_mention_uv_lock(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    calls: list[Path] = []
-    monkeypatch.setattr(
-        cli.lock, 'lock_project', lambda directory: calls.append(directory) or True
-    )
     assert cli.main([str(tmp_path), '--python', '--yes']) == 0
-    assert calls == [tmp_path]
-    assert 'ensure_venv' not in capsys.readouterr().out
-    assert cli.main([str(tmp_path), '--python', '--yes', '--force', '--no-lock']) == 0
-    assert calls == [tmp_path]
-    assert 'ensure_venv' in capsys.readouterr().out
+    assert 'bash scripts/exec.bash uv lock' in capsys.readouterr().out
+    assert not (tmp_path / 'uv.lock').exists()
 
 
 @pytest.mark.parametrize('option', ['--name', '--container-name', '--default-branch'])

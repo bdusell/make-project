@@ -3,7 +3,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from new_project import generate, git, lock, names, pins
+from new_project import generate, git, names, pins
 
 DESCRIPTION = """Generate a project that runs Claude Code in a Docker container.
 
@@ -44,13 +44,6 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         help='The branch the GitHub Actions workflow runs on for pushes.'
         ' Default: the current branch if the directory is in a git repository,'
         f' otherwise {git.DEFAULT_BRANCH}.',
-    )
-    parser.add_argument(
-        '--no-lock',
-        action='store_true',
-        default=False,
-        help='Do not run "uv lock" to create uv.lock, even if uv is installed.'
-        ' Only applies to --python.',
     )
     parser.add_argument(
         '--yes',
@@ -126,16 +119,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         f'Created project {project_name!r} (container {container_name!r})'
         f' in {args.directory}.'
     )
-    locked = (
-        'python' in features and not args.no_lock and lock.lock_project(args.directory)
-    )
     print()
     print('Next steps:')
     if not in_repository:
         print(f'  git init -b {default_branch}')
     if 'python' in features:
         print('  git config core.hooksPath .githooks')
-        if not locked:
-            print('  bash scripts/ensure_venv.bash     # Creates uv.lock; commit it.')
+        print('  bash scripts/exec.bash uv lock    # Creates uv.lock; commit it.')
     print('  bash scripts/exec.bash claude')
     return 0

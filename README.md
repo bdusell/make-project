@@ -49,8 +49,8 @@ Flags will combine when the tool supports more languages.
 - The GitHub Actions workflow runs on pushes to one branch: `--default-branch`,
   otherwise the current branch if the directory is in a git repository, otherwise
   `main`.
-- If `uv` is installed on the host, the tool runs `uv lock` to create `uv.lock` (skip it
-  with `--no-lock`). Otherwise the tool tells you to run `scripts/ensure_venv.bash`.
+- The tool does not create `uv.lock`, because uv only runs in the container. It tells
+  you to run `bash scripts/exec.bash uv lock` as a next step.
 - The tool never overwrites existing files unless you pass `--force`. It only adds
   missing lines to an existing `.gitignore`.
 

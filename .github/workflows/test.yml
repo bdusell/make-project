@@ -12,6 +12,10 @@ env:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    env:
+      # The scripts run commands in the container unless INSIDE_CONTAINER is set. The runner is already the
+      # environment we want, so set it to run the commands directly.
+      INSIDE_CONTAINER: 1
     steps:
       - uses: actions/checkout@v7.0.1
       # Keep this uv version in sync with UV_VERSION in .devcontainer/Dockerfile.
@@ -28,6 +32,6 @@ jobs:
           key: venv-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.python-version', 'uv.lock') }}
       # This installs the Python version from .python-version and fails if uv.lock is out of date.
       - run: uv sync --locked
-      - run: uv run ruff format --check
-      - run: uv run ty check
-      - run: uv run pytest
+      - run: bash scripts/check_format.bash
+      - run: bash scripts/check_types.bash
+      - run: bash scripts/test.bash

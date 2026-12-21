@@ -1,2 +1,5 @@
+# The templates contain placeholders, so they are not valid Python.
+extend-exclude = ["src/new_project/templates"]
+
 [format]
 quote-style = "single"

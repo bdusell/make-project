@@ -1,0 +1,9 @@
+- uv: `UV_VERSION` in `.devcontainer/Dockerfile`, `version:` of `astral-sh/setup-uv` in
+  `.github/workflows/test.yml`, and the `uv_build` bounds in `pyproject.toml`. The newest version is `info.version`
+  at https://pypi.org/pypi/uv/json. Keep all of these in sync, and tell the user to rebuild the container.
+- Python: `.python-version` and `requires-python` in `pyproject.toml`. The newest patch release is the `latest` field
+  of the newest cycle at https://endoflife.date/api/python.json. Run `uv sync` afterwards.
+- Python dependencies: run `uv lock --upgrade`, then raise the lower bounds of the dev dependencies in
+  `pyproject.toml` to the versions now in `uv.lock`.
+- GitHub Actions in `.github/workflows/test.yml`: the newest release tag of each action is the `tag_name` field of
+  `https://api.github.com/repos/<owner>/<repo>/releases/latest`.

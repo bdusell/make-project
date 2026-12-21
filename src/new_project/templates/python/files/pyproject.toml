@@ -1,0 +1,20 @@
+[project]
+name = "@@PROJECT_NAME@@"
+version = "0.1.0"
+description = "A Python project."
+requires-python = ">=@@PYTHON_MINOR@@"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=@@UV_VERSION@@,<@@UV_NEXT_MINOR@@"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=@@PYTEST_VERSION@@",
+    "ruff>=@@RUFF_VERSION@@",
+    "ty>=@@TY_VERSION@@",
+]

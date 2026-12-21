@@ -1,0 +1,5 @@
+# Install uv system-wide. UV_UNMANAGED_INSTALL makes the installer put the binary
+# directly in that directory, leave shell profiles alone, and skip installing the
+# self-updater (the version is pinned here).
+RUN curl -LsSf https://astral.sh/uv/${UV_VERSION}/install.sh \
+    | UV_UNMANAGED_INSTALL=/usr/local/bin sh

@@ -1,0 +1,28 @@
+## Formatting
+
+Python code is formatted with [ruff](https://docs.astral.sh/ruff/) (configured in `ruff.toml`). To format it
+by hand, run `bash scripts/exec.bash uv run ruff format`. Formatting is also enforced automatically in four places:
+
+- **Claude Code:** A hook in `.claude/settings.json` runs `ruff format` on the project after every edit Claude makes.
+- **VS Code:** The dev container installs the Ruff extension and formats Python files on save.
+- **Git:** `.githooks/pre-commit` rejects a commit if any staged Python file is not formatted. Enable it once per
+  clone with `git config core.hooksPath .githooks`. It works both on the host and inside the container.
+- **GitHub Actions:** The test workflow runs `scripts/check_format.bash`.
+
+## Type checking
+
+Python code is type checked with [ty](https://docs.astral.sh/ty/) (configured in `ty.toml`, which lists the
+directories to check). To check by hand, run `bash scripts/check_types.bash`. It also runs automatically in four
+places:
+
+- **Claude Code:** The same hook that formats the project after each edit then runs `ty check`. If there are type
+  errors, they are fed back to Claude so it can fix them.
+- **VS Code:** The dev container installs the ty extension.
+- **Git:** `.githooks/pre-commit` rejects a commit if the project does not type check, whenever a Python file is
+  staged.
+- **GitHub Actions:** The test workflow runs `scripts/check_types.bash`.
+
+## uv.lock
+
+Commit `uv.lock`: the test workflow fails if it is missing or out of date. If it does not exist yet, run
+`bash scripts/ensure_venv.bash` to create it.

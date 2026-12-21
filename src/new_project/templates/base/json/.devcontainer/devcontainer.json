@@ -1,0 +1,28 @@
+// Dev container for VS Code. It builds the same image and runs it with the same settings
+// as scripts/ensure_container.bash does. /workspace must match WORKDIR in the Dockerfile.
+//
+// Differences from the scripts: VS Code manages its own container, the container user's
+// name comes from $USER (VS Code's updateRemoteUserUID aligns the UID and GID), and the
+// umask is Docker's default. On a Docker version that supports `docker run --umask`, add
+// "runArgs": ["--umask", "<value>"] to set it.
+{
+  "name": "@@CONTAINER_NAME@@",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".",
+    "args": {
+      "USER_NAME": "${localEnv:USER:dev}"
+    }
+  },
+  "remoteUser": "${localEnv:USER:dev}",
+  "updateRemoteUserUID": true,
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+  "init": true,
+  "securityOpt": ["no-new-privileges"],
+  "customizations": {
+    "vscode": {
+      "extensions": ["anthropic.claude-code"]
+    }
+  }
+}

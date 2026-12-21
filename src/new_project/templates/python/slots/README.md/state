@@ -1,0 +1,3 @@
+- `.venv/`: the virtual environment.
+- `.python/`: Python installed by uv.
+- `.uv-cache/`: uv's cache.

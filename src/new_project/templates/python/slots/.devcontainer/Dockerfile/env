@@ -1,0 +1,2 @@
+ENV UV_PYTHON_INSTALL_DIR=/workspace/.python \
+    UV_CACHE_DIR=/workspace/.uv-cache

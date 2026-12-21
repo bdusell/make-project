@@ -1,0 +1,5 @@
+| `scripts/ensure_venv.bash` | Create or update `.venv` with `uv sync`. |
+| `scripts/test.bash` | Run the unit tests with pytest. |
+| `scripts/check_format.bash` | Check that Python files are formatted with ruff. |
+| `scripts/check_types.bash` | Type check the project with ty. |
+| `scripts/venv_shell.bash` | Open a bash shell with the virtual environment active. |

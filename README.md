@@ -1,11 +1,36 @@
-# claude-docker
+# new-project
 
-An example project containing a Docker configuration for running [Claude Code](https://claude.com/claude-code)
-in a container. Claude runs as an unprivileged user that mirrors your host user, keeps its state in the project
+A command line tool that generates a project which runs [Claude Code](https://claude.com/claude-code) in a Docker
+container. Claude runs as an unprivileged user that mirrors your host user, keeps its state in the project
 directory, and cannot install system packages itself: when it needs one, it tells you which package to add to the
 Dockerfile, and you rebuild the image.
 
-The project itself is a Python hello world program with unit tests, managed with [uv](https://docs.astral.sh/uv/).
+## Generating a project
+
+```bash
+uvx --from git+<this repository> new-project my-project --python
+```
+
+The tool always generates the Docker setup. Language flags add more: currently only `--python` (uv, ruff, ty, pytest, a
+GitHub Actions workflow, and editor and git hooks). Flags will combine when the tool supports more languages.
+
+- `--name` sets the project name. It is the title of the generated README and, with `--python`, the project name in
+  `pyproject.toml` and the basis of the import package (`my-app` becomes `my_app`). It defaults to a suggestion from
+  `pyproject.toml`, `package.json`, the README title, or the directory name. The tool asks you to confirm it unless
+  you pass `--yes`.
+- `--container-name` sets the name of the Docker container and image (`CONTAINER_NAME` in `scripts/config.bash`).
+  It defaults to the project name, so you only need it if the two should differ, for example to avoid a clash with
+  an existing container.
+- The tool looks up the latest versions of the base image, uv, Python, the dev tools, and the GitHub Actions when you
+  run it. The generated `CLAUDE.md` explains how to update them later.
+- The GitHub Actions workflow runs on pushes to one branch: `--default-branch`, otherwise the current branch if the
+  directory is in a git repository, otherwise `main`.
+- If `uv` is installed on the host, the tool runs `uv lock` to create `uv.lock` (skip it with `--no-lock`).
+  Otherwise the tool tells you to run `scripts/ensure_venv.bash`.
+- The tool never overwrites existing files unless you pass `--force`. It only adds missing lines to an existing
+  `.gitignore`.
+
+This repository is itself a project of that kind, so the rest of this file describes the generated setup.
 
 ## Requirements
 
@@ -22,10 +47,10 @@ bash scripts/shell.bash                     # Open a shell in the container.
 bash scripts/venv_shell.bash                # Open a shell with the virtual environment active.
 bash scripts/exec.bash claude               # Run Claude Code.
 bash scripts/exec.bash uv run pytest        # Run the tests.
-bash scripts/exec.bash uv run python -m hello_world
+bash scripts/exec.bash uv run new-project --help
 ```
 
-The first time you run Claude Code, log in with `/login`. The login is stored in `.claude-config/`.
+The first time you run Claude Code, log in with `/login`. Claude Code stores the login in `.claude-config/`.
 
 | Script | Purpose |
 | --- | --- |
@@ -33,7 +58,7 @@ The first time you run Claude Code, log in with `/login`. The login is stored in
 | `scripts/ensure_container.bash` | Create and start the container if needed (`--rebuild`, `--recreate`). |
 | `scripts/ensure_venv.bash` | Create or update `.venv` with `uv sync`. |
 | `scripts/exec.bash` | Run any command in the container. |
-| `scripts/check_format.bash` | Check that Python files are formatted with ruff. |
+| `scripts/check_format.bash` | Check the formatting of Python files with ruff. |
 | `scripts/check_types.bash` | Type check the project with ty. |
 | `scripts/shell.bash` | Open a bash shell in the container. |
 | `scripts/venv_shell.bash` | Open a bash shell with the virtual environment active. |
@@ -42,10 +67,10 @@ The container name defaults to `my-container`; change `CONTAINER_NAME` in `scrip
 
 ## How the container matches your host
 
-- The image is built with a user and group that have the same names and IDs as yours, so files created in the
-  project directory look as if you had created them.
-- On Docker versions that support `docker run --umask`, the container is created with your current umask. Otherwise
-  `exec.bash` applies your umask to each command it runs.
+- The image contains a user and group with the same names and IDs as yours, so files that the container creates in
+  the project directory look as if you had created them.
+- On Docker versions that support `docker run --umask`, `ensure_container.bash` creates the container with your
+  current umask. Otherwise `exec.bash` applies your umask to each command it runs.
 - The container runs with `no-new-privileges`, and there is no `sudo`.
 
 ## Installing software
@@ -53,28 +78,27 @@ The container name defaults to `my-container`; change `CONTAINER_NAME` in `scrip
 - **System packages:** Add them to the `apt-get install` list in `.devcontainer/Dockerfile` and rebuild with
   `bash scripts/ensure_container.bash --rebuild --recreate`. The Dockerfile says why each package is there.
 - **Python packages:** Use `uv add <package>` (or `uv add --dev <package>`) inside the container. This updates
-  `pyproject.toml` and `uv.lock`, and installs into `.venv`. No rebuild is needed.
+  `pyproject.toml` and `uv.lock`, and installs into `.venv`. You do not need to rebuild.
 
 ## Formatting
 
-Python code is formatted with [ruff](https://docs.astral.sh/ruff/) (configured in `ruff.toml`). To format it
-by hand, run `bash scripts/exec.bash uv run ruff format`. Formatting is also enforced automatically in four places:
+[Ruff](https://docs.astral.sh/ruff/) formats the Python code (`ruff.toml` holds the settings). To format it by
+hand, run `bash scripts/exec.bash uv run ruff format`. Four places also enforce the formatting automatically:
 
 - **Claude Code:** A hook in `.claude/settings.json` runs `ruff format` on the project after every edit Claude makes.
 - **VS Code:** The dev container installs the Ruff extension and formats Python files on save.
-- **Git:** `.githooks/pre-commit` rejects a commit if any staged Python file is not formatted. It checks the
+- **Git:** `.githooks/pre-commit` rejects a commit if any staged Python file needs formatting. It checks the
   working-tree copy of each file. Enable it once per clone with `git config core.hooksPath .githooks`. It works both
   on the host and inside the container.
 - **GitHub Actions:** The test workflow runs `ruff format --check`.
 
 ## Type checking
 
-Python code is type checked with [ty](https://docs.astral.sh/ty/) (configured in `ty.toml`, which lists the directories
-to check). To check by hand, run
-`bash scripts/check_types.bash`. It also runs automatically in four places:
+[ty](https://docs.astral.sh/ty/) type checks the Python code (`ty.toml` lists the directories to check). To check by
+hand, run `bash scripts/check_types.bash`. It also runs automatically in four places:
 
 - **Claude Code:** The same hook that formats the project after each edit then runs `ty check`. If there are type
-  errors, they are fed back to Claude so it can fix them.
+  errors, the hook feeds them back to Claude so it can fix them.
 - **VS Code:** The dev container installs the ty extension.
 - **Git:** `.githooks/pre-commit` rejects a commit if the project does not type check, whenever a Python file is
   staged.
@@ -82,8 +106,9 @@ to check). To check by hand, run
 
 ## State
 
-All state is kept in the project directory and is gitignored: `.venv/` (virtual environment), `.python/` (Python
-installed by uv), `.uv-cache/` (uv's cache), and `.claude-config/` (Claude Code's configuration and login).
+The container keeps all state in the project directory, and git ignores it: `.venv/` (virtual environment),
+`.python/` (Python that uv installs), `.uv-cache/` (uv's cache), and `.claude-config/` (Claude Code's configuration
+and login).
 
 ## VS Code
 
@@ -92,5 +117,5 @@ VS Code manages its own container, and the container user's name comes from `$US
 
 ## Pinned versions
 
-The base image (tag and digest) and `UV_VERSION` are pinned in `.devcontainer/Dockerfile`. The Python version is
-pinned in `.python-version`, and the dependency versions in `uv.lock`.
+`.devcontainer/Dockerfile` pins the base image (tag and digest) and `UV_VERSION`. `.python-version` pins the Python
+version, and `uv.lock` pins the dependency versions.

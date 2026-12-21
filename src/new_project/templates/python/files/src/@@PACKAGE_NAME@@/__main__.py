@@ -1,4 +1,4 @@
-from hello_world import greet
+from @@PACKAGE_NAME@@ import greet
 
 
 def main() -> None:

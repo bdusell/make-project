@@ -1,0 +1,38 @@
+name: Test
+
+on:
+  push:
+    branches: [@@DEFAULT_BRANCH@@]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  # Install the uv-managed Python next to the virtual environment, so that both can be cached together.
+  UV_PYTHON_INSTALL_DIR: ${{ github.workspace }}/.python
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    env:
+      # The scripts run commands in the container unless INSIDE_CONTAINER is set. The runner is already the
+      # environment we want, so set it to run the commands directly.
+      INSIDE_CONTAINER: 1
+    steps:
+      - uses: actions/checkout@@@CHECKOUT_VERSION@@
+      # Keep this uv version in sync with UV_VERSION in .devcontainer/Dockerfile.
+      - uses: astral-sh/setup-uv@@@SETUP_UV_VERSION@@
+        with:
+          version: @@UV_VERSION@@
+          # The virtual environment is cached below, so uv's own cache of downloaded packages is not needed.
+          enable-cache: false
+      - uses: actions/cache@@@CACHE_VERSION@@
+        with:
+          path: |
+            .venv
+            .python
+          key: venv-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.python-version', 'uv.lock') }}
+      # This installs the Python version from .python-version and fails if uv.lock is out of date.
+      - run: uv sync --locked
+      - run: bash scripts/check_format.bash
+      - run: bash scripts/check_types.bash
+      - run: bash scripts/test.bash

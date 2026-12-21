@@ -1,0 +1,10 @@
+## Python packages
+
+Use uv, not `pip`. The project's virtual environment is `/workspace/.venv`.
+
+- Add a dependency: `uv add <package>`; add a dev dependency: `uv add --dev <package>`.
+- Remove one: `uv remove <package>`.
+- Run things in the environment: `uv run pytest`, `uv run python -m @@PACKAGE_NAME@@`.
+
+These commands update `pyproject.toml` and `uv.lock`; keep them in sync and commit them together. No rebuild is
+needed for Python packages.

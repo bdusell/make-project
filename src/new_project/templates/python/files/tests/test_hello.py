@@ -1,7 +1,7 @@
 import subprocess
 import sys
 
-from hello_world import greet
+from @@PACKAGE_NAME@@ import greet
 
 
 def test_greet_default() -> None:
@@ -14,7 +14,7 @@ def test_greet_custom_name() -> None:
 
 def test_main_prints_greeting() -> None:
     result = subprocess.run(
-        [sys.executable, '-m', 'hello_world'],
+        [sys.executable, '-m', '@@PACKAGE_NAME@@'],
         capture_output=True,
         text=True,
         check=True,

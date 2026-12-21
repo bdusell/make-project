@@ -1,0 +1,3 @@
+- `src/`: the source code for the project.
+- `tests/`: pytest unit tests.
+- `.claude/rules/`: coding conventions for each language.

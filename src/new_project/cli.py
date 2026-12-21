@@ -25,7 +25,10 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         ' Default: the current directory.',
     )
     parser.add_argument(
-        '--python', action='store_true', help='Set up a Python project managed with uv.'
+        '--python',
+        action='store_true',
+        default=False,
+        help='Set up a Python project managed with uv.',
     )
     parser.add_argument(
         '--name',
@@ -45,6 +48,7 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument(
         '--no-lock',
         action='store_true',
+        default=False,
         help='Do not run "uv lock" to create uv.lock, even if uv is installed.'
         ' Only applies to --python.',
     )
@@ -52,10 +56,14 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         '--yes',
         '-y',
         action='store_true',
+        default=False,
         help='Accept the suggested name without asking.',
     )
     parser.add_argument(
-        '--force', action='store_true', help='Overwrite files that already exist.'
+        '--force',
+        action='store_true',
+        default=False,
+        help='Overwrite files that already exist.',
     )
     args = parser.parse_args(argv)
     for option in ('name', 'container_name', 'default_branch'):

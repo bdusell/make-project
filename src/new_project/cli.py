@@ -32,8 +32,8 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     )
     parser.add_argument(
         '--name',
-        help='The project name. Default: suggested from pyproject.toml,'
-        ' package.json, the README, or the directory name.',
+        help='The project name. Default: suggested from pyproject.toml, the README,'
+        ' or the directory name.',
     )
     parser.add_argument(
         '--container-name',

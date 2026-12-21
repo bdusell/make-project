@@ -1,6 +1,5 @@
 """Suggest and normalize project names."""
 
-import json
 import keyword
 import re
 import tomllib
@@ -38,16 +37,6 @@ def _from_pyproject(directory: Path) -> str | None:
     return name if isinstance(name, str) else None
 
 
-def _from_package_json(directory: Path) -> str | None:
-    try:
-        data = json.loads((directory / 'package.json').read_text())
-    except (OSError, json.JSONDecodeError):
-        return None
-    name = data.get('name') if isinstance(data, dict) else None
-    # Drop the scope of a name like "@scope/name".
-    return name.rsplit('/', 1)[-1] if isinstance(name, str) else None
-
-
 def _from_readme(directory: Path) -> str | None:
     for file_name in ('README.md', 'README.rst', 'README.txt', 'README'):
         try:
@@ -68,7 +57,7 @@ def _from_readme(directory: Path) -> str | None:
 
 def suggest_name(directory: Path) -> str:
     """Suggest a project name from the files in the directory, or from its name."""
-    for hint in (_from_pyproject, _from_package_json, _from_readme):
+    for hint in (_from_pyproject, _from_readme):
         found = hint(directory)
         if found:
             return normalize_name(found)

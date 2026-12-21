@@ -38,8 +38,8 @@ Flags will combine when the tool supports more languages.
 - `--name` sets the project name. It is the title of the generated README and, with
   `--python`, the project name in `pyproject.toml` and the basis of the import package
   (`my-app` becomes `my_app`). It defaults to a suggestion from `pyproject.toml`,
-  `package.json`, the README title, or the directory name. The tool asks you to confirm
-  it unless you pass `--yes`.
+  the README title, or the directory name. The tool asks you to confirm it unless you
+  pass `--yes`.
 - `--container-name` sets the name of the Docker container and image (`CONTAINER_NAME`
   in `scripts/config.bash`). It defaults to the project name, so you only need it if the
   two should differ, for example to avoid a clash with an existing container.

@@ -35,14 +35,8 @@ def test_suggest_from_directory(tmp_path: Path) -> None:
 
 def test_suggest_prefers_pyproject(tmp_path: Path) -> None:
     (tmp_path / 'pyproject.toml').write_text('[project]\nname = "from-pyproject"\n')
-    (tmp_path / 'package.json').write_text('{"name": "from-package"}')
     (tmp_path / 'README.md').write_text('# From Readme\n')
     assert names.suggest_name(tmp_path) == 'from-pyproject'
-
-
-def test_suggest_from_package_json(tmp_path: Path) -> None:
-    (tmp_path / 'package.json').write_text('{"name": "@scope/pkg"}')
-    assert names.suggest_name(tmp_path) == 'pkg'
 
 
 def test_suggest_from_readme(tmp_path: Path) -> None:

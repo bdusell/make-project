@@ -4,6 +4,7 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:
 
 env:
   # Install the uv-managed Python next to the virtual environment, so that both can be cached together.

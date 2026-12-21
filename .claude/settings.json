@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --project \"$CLAUDE_PROJECT_DIR\" ruff format --quiet \"$CLAUDE_PROJECT_DIR\""
+            "command": "uv run --project \"$CLAUDE_PROJECT_DIR\" ruff format --quiet \"$CLAUDE_PROJECT_DIR\"; uv run --project \"$CLAUDE_PROJECT_DIR\" ty check --project \"$CLAUDE_PROJECT_DIR\" >&2 || exit 2"
           }
         ]
       }

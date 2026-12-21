@@ -16,4 +16,5 @@ testpaths = ["tests"]
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+    "ty>=1.5.0",
 ]

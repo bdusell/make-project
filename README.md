@@ -34,6 +34,7 @@ The first time you run Claude Code, log in with `/login`. The login is stored in
 | `scripts/ensure_venv.bash` | Create or update `.venv` with `uv sync`. |
 | `scripts/exec.bash` | Run any command in the container. |
 | `scripts/check_format.bash` | Check that Python files are formatted with ruff. |
+| `scripts/check_types.bash` | Type check the project with ty. |
 | `scripts/shell.bash` | Open a bash shell in the container. |
 | `scripts/venv_shell.bash` | Open a bash shell with the virtual environment active. |
 
@@ -65,6 +66,19 @@ by hand, run `bash scripts/exec.bash uv run ruff format`. Formatting is also enf
   working-tree copy of each file. Enable it once per clone with `git config core.hooksPath .githooks`. It works both
   on the host and inside the container.
 - **GitHub Actions:** The test workflow runs `ruff format --check`.
+
+## Type checking
+
+Python code is type checked with [ty](https://docs.astral.sh/ty/) (configured in `ty.toml`, which lists the directories
+to check). To check by hand, run
+`bash scripts/check_types.bash`. It also runs automatically in four places:
+
+- **Claude Code:** The same hook that formats the project after each edit then runs `ty check`. If there are type
+  errors, they are fed back to Claude so it can fix them.
+- **VS Code:** The dev container installs the ty extension.
+- **Git:** `.githooks/pre-commit` rejects a commit if the project does not type check, whenever a Python file is
+  staged.
+- **GitHub Actions:** The test workflow runs `ty check`.
 
 ## State
 

@@ -1,4 +1,4 @@
-# State that lives in the bind-mounted project directory while using the container.
+# State that the container writes to the bind-mounted project directory.
 .venv/
 .python/
 .uv-cache/

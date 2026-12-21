@@ -46,7 +46,7 @@ RUN curl -fsSL https://claude.ai/install.sh | bash && \
 ENV PATH=/home/$USER_NAME/.local/bin:$PATH
 
 # The project is bind-mounted here. The scripts and devcontainer.json assume this path.
-# All mutable state lives in the project directory (all gitignored).
+# All mutable state goes in the project directory (all gitignored).
 WORKDIR /workspace
 ENV CLAUDE_CONFIG_DIR=/workspace/.claude-config
 @@SLOT:env@@

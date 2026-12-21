@@ -34,6 +34,11 @@ These directories hold state for this container and are gitignored. Do not commi
 - `.devcontainer/`: the Dockerfile and the VS Code dev container configuration.
 @@SLOT:layout@@
 
+## Writing
+
+Avoid "live in" for inanimate things. Write "The templates are in `templates/`", not
+"The templates live in `templates/`".
+
 ## Updating pinned versions
 
 Versions are pinned so that builds are reproducible. Update them only when the user asks, and change every place a

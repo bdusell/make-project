@@ -45,6 +45,11 @@ commit them. `.claude-config/` contains the Claude Code login credentials.
 - `.devcontainer/`: the Dockerfile and the VS Code dev container configuration.
 - `.claude/rules/`: coding conventions for each language.
 
+## Writing
+
+Avoid "live in" for inanimate things. Write "The templates are in `templates/`", not
+"The templates live in `templates/`".
+
 ## Templates
 
 This repository uses the setup that `new-project` generates for Python, so `scripts/`, `.githooks/`, and

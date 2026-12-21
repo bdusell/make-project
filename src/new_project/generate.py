@@ -1,6 +1,6 @@
 """Render a project from the template fragments of the selected features.
 
-The templates live in `templates/<feature>/`, and every feature has some of these directories:
+The templates are in `templates/<feature>/`, and every feature has some of these directories:
 
 - `files/`: files copied into the project. They may contain slots (see below). A `.tmpl` suffix on a file name
   is dropped.

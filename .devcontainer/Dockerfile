@@ -21,7 +21,9 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
         curl \
         # Claude Code uses git for repository status, diffs, and commits.
         # uv needs it for git dependencies (e.g. "uv add git+https://...").
-        git && \
+        git \
+        # Lets git push and pull over SSH, using the host's SSH agent.
+        openssh-client && \
     rm -rf /var/lib/apt/lists/*
 
 # Install uv system-wide. UV_UNMANAGED_INSTALL makes the installer put the binary

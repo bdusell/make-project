@@ -6,6 +6,9 @@
 // user's name comes from $USER (VS Code's updateRemoteUserUID aligns the UID and GID),
 // and the umask is Docker's default. On a Docker version that supports
 // `docker run --umask`, add "runArgs": ["--umask", "<value>"] to set it.
+//
+// VS Code also forwards the host's SSH agent into the container itself, so this file
+// does not mount the agent's socket the way scripts/ensure_container.bash does.
 {
   "name": "@@CONTAINER_NAME@@",
   "build": {

@@ -108,6 +108,12 @@ The container name defaults to `my-container`; change `CONTAINER_NAME` in
   the container with your current umask. Otherwise `exec.bash` applies your umask to
   each command it runs.
 - The container runs with `no-new-privileges`, and there is no `sudo`.
+- If an SSH agent is running on the host when `ensure_container.bash` creates the
+  container, the container forwards it, so `git push` over SSH works without any keys in
+  the container. This works on Linux hosts. If the agent restarts, run
+  `bash scripts/ensure_container.bash --recreate`. VS Code forwards the agent itself.
+  Everything in the container, including Claude, can use the agent's keys, so load only
+  keys you are willing to let it use. `ssh-add -c` asks you to confirm each use.
 
 ## Installing software
 

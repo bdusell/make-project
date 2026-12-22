@@ -40,6 +40,12 @@ if [[ -z $state ]]; then
   if docker_supports_umask; then
     create_flags+=(--umask "$(umask)")
   fi
+  if [[ -n ${SSH_AUTH_SOCK:-} && -S $SSH_AUTH_SOCK ]]; then
+    # Forward the host's SSH agent, so that git can use SSH keys without the container
+    # holding them. The socket stays in use only as long as the host's agent does, so
+    # recreate the container if the agent restarts.
+    create_flags+=(--volume "$SSH_AUTH_SOCK":/ssh-agent --env SSH_AUTH_SOCK=/ssh-agent)
+  fi
   docker run --detach --init \
     --name "$CONTAINER_NAME" \
     "${create_flags[@]}" \

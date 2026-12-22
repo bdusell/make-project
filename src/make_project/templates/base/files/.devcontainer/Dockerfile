@@ -21,6 +21,8 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
         curl \
         # Claude Code uses git for repository status, diffs, and commits.
         git \
+        # Lets git push and pull over SSH, using the host's SSH agent.
+        openssh-client \
 @@SLOT:apt@@
     && rm -rf /var/lib/apt/lists/*
 

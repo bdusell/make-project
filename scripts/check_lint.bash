@@ -17,4 +17,5 @@ case ${1:-} in
   -h|--help) usage; exit 0 ;;
 esac
 
-exec bash "$(dirname -- "${BASH_SOURCE[0]}")"/exec.bash uv run ruff check -- "$@" < /dev/null
+exec_script=$(dirname -- "${BASH_SOURCE[0]}")/exec.bash
+exec bash "$exec_script" uv run ruff check -- "$@" < /dev/null

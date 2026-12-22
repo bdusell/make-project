@@ -1,7 +1,7 @@
 line-length = 88
 
 # The templates contain placeholders, so they are not valid Python.
-extend-exclude = ["src/new_project/templates"]
+extend-exclude = ["src/make_project/templates"]
 force-exclude = true
 
 [lint]

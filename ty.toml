@@ -1,4 +1,4 @@
 [src]
 include = ["src", "tests"]
 # The templates contain placeholders, so they are not valid Python.
-exclude = ["src/new_project/templates"]
+exclude = ["src/make_project/templates"]

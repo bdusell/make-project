@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from new_project import names
+from make_project import names
 
 
 @pytest.mark.parametrize(

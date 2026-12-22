@@ -3,7 +3,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from new_project import generate, git, merge, names, pins
+from make_project import generate, git, merge, names, pins
 
 DESCRIPTION = """Generate a project that runs Claude Code in a Docker container.
 
@@ -12,7 +12,7 @@ The Docker setup is always included. Add the flags of the languages the project 
 
 def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        prog='new-project',
+        prog='make-project',
         description=DESCRIPTION,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -111,7 +111,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             generate.Params(project_name, container_name, latest, default_branch),
         )
     except (ValueError, pins.PinLookupError) as error:
-        print(f'new-project: {error}', file=sys.stderr)
+        print(f'make-project: {error}', file=sys.stderr)
         return 1
 
     differing: list[str] = []
@@ -122,7 +122,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     existing = [] if args.merge else generate.conflicts(files, args.directory)
     if existing and not args.force:
         print(
-            'new-project: these files already exist (use --merge to keep them or'
+            'make-project: these files already exist (use --merge to keep them or'
             ' --force to overwrite them):',
             file=sys.stderr,
         )

@@ -45,7 +45,7 @@ class Pins:
 
 
 def fetch_json(url: str) -> Any:
-    headers = {'User-Agent': 'new-project', 'Accept': 'application/json'}
+    headers = {'User-Agent': 'make-project', 'Accept': 'application/json'}
     # This raises the rate limit of the GitHub API, but is not required.
     token = os.environ.get('GITHUB_TOKEN')
     if token and url.startswith('https://api.github.com/'):

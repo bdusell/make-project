@@ -1,4 +1,4 @@
-# new-project
+# make-project
 
 A command line tool that generates a project which runs [Claude
 Code](https://claude.com/claude-code) in a Docker container. Claude runs as an
@@ -13,22 +13,22 @@ whichever way of running it suits you:
 
 ```bash
 # With uv, without installing anything. uv downloads a suitable Python if needed.
-uvx --from git+https://github.com/bdusell/new-project new-project my-project --python
+uvx --from git+https://github.com/bdusell/make-project make-project my-project --python
 
 # With pipx, without installing anything.
-pipx run --spec git+https://github.com/bdusell/new-project \
-  new-project my-project --python
+pipx run --spec git+https://github.com/bdusell/make-project \
+  make-project my-project --python
 
 # Install it once, then run it as many times as you like.
-uv tool install git+https://github.com/bdusell/new-project
-pipx install git+https://github.com/bdusell/new-project
-pip install git+https://github.com/bdusell/new-project   # Use a virtual environment.
-new-project my-project --python
+uv tool install git+https://github.com/bdusell/make-project
+pipx install git+https://github.com/bdusell/make-project
+pip install git+https://github.com/bdusell/make-project   # Use a virtual environment.
+make-project my-project --python
 
 # From a clone, which is useful for working on the tool itself.
-git clone https://github.com/bdusell/new-project
-cd new-project
-uv run new-project ~/projects/my-project --python
+git clone https://github.com/bdusell/make-project
+cd make-project
+uv run make-project ~/projects/my-project --python
 ```
 
 The tool always generates the Docker setup. Language flags add more: currently only
@@ -56,7 +56,7 @@ Flags will combine when the tool supports more languages.
 - To add the setup to an existing project, pass `--merge`. The tool creates the files
   that do not exist. For each file that does exist and differs, it leaves your file
   alone and writes the new version next to it with a `.new` suffix. It also writes
-  `NEW_PROJECT_MERGE.md`, which tells Claude how to merge each pair. Start Claude and
+  `MAKE_PROJECT_MERGE.md`, which tells Claude how to merge each pair. Start Claude and
   tell it to follow that file. Claude deletes the `.new` files and the instructions
   when it finishes. `--merge` and `--force` exclude each other.
 
@@ -78,7 +78,7 @@ bash scripts/shell.bash                     # Open a shell in the container.
 bash scripts/venv_shell.bash                # Open a shell in the virtual environment.
 bash scripts/exec.bash claude               # Run Claude Code.
 bash scripts/exec.bash uv run pytest        # Run the tests.
-bash scripts/exec.bash uv run new-project --help
+bash scripts/exec.bash uv run make-project --help
 ```
 
 The first time you run Claude Code, log in with `/login`. Claude Code stores the login

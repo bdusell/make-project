@@ -10,10 +10,10 @@ import textwrap
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-from new_project.generate import LINE_FILES
+from make_project.generate import LINE_FILES
 
 # The name of the file with the instructions for Claude.
-MERGE_FILE = 'NEW_PROJECT_MERGE.md'
+MERGE_FILE = 'MAKE_PROJECT_MERGE.md'
 NEW_SUFFIX = '.new'
 
 DEFAULT_HINT = (
@@ -119,9 +119,9 @@ def instructions(differing: Sequence[str], features: Sequence[str]) -> str:
             '`bash scripts/test.bash`',
         ]
     sections = [
-        '# Merging the new-project setup',
+        '# Merging the make-project setup',
         _wrap(
-            'The `new-project` tool added a Docker and Claude Code setup to this '
+            'The `make-project` tool added a Docker and Claude Code setup to this '
             'project. It created every file that did not exist yet. For each file '
             'below that already existed, it left the original alone and wrote its '
             f'proposed version next to it with a `{NEW_SUFFIX}` suffix.'

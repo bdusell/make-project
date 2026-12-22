@@ -27,7 +27,7 @@ Use uv, not `pip`. The project's virtual environment is `/workspace/.venv`.
 
 - Add a dependency: `uv add <package>`; add a dev dependency: `uv add --dev <package>`.
 - Remove one: `uv remove <package>`.
-- Run things in the environment: `uv run pytest`, `uv run new-project --help`.
+- Run things in the environment: `uv run pytest`, `uv run make-project --help`.
 
 These commands update `pyproject.toml` and `uv.lock`; keep them in sync and commit them
 together. No rebuild is needed for Python packages.
@@ -40,9 +40,10 @@ login credentials.
 
 ## Layout
 
-- `src/new_project/`: the `new-project` tool. `templates/<feature>/` holds the fragments
-  it assembles; see the docstring of `generate.py` for the layout. The templates are not
-  valid Python (they contain `@@NAME@@` placeholders), so ruff and ty exclude them.
+- `src/make_project/`: the `make-project` tool. `templates/<feature>/` holds the
+  fragments it assembles; see the docstring of `generate.py` for the layout. The
+  templates are not valid Python (they contain `@@NAME@@` placeholders), so ruff and ty
+  exclude them.
 - `tests/`: pytest unit tests.
 - `scripts/`: bash scripts that run on the host to build the image and manage the
   container. Each prints its usage with `--help`.
@@ -57,7 +58,7 @@ inanimate things: write "The templates are in `templates/`", not "The templates 
 
 ## Templates
 
-This repository uses the setup that `new-project` generates for Python, so `scripts/`,
-`.githooks/`, and `.claude/` must match the templates in `src/new_project/templates/`;
+This repository uses the setup that `make-project` generates for Python, so `scripts/`,
+`.githooks/`, and `.claude/` must match the templates in `src/make_project/templates/`;
 `tests/test_generate.py` checks this. When you change one, change the other. Do not run
 tools with a template directory as the working directory: they leave caches there.

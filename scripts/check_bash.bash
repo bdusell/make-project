@@ -25,7 +25,8 @@ if [[ $# -gt 0 ]]; then
   files=("$@")
 else
   mapfile -d '' files < <(
-    git ls-files -z --cached --others --exclude-standard -- '*.bash' ':(glob).githooks/*'
+    git ls-files -z --cached --others --exclude-standard \
+      -- '*.bash' ':(glob).githooks/*'
   )
 fi
 

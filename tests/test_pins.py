@@ -3,7 +3,7 @@ from typing import Any
 
 import pytest
 
-from new_project import pins
+from make_project import pins
 
 
 def fake_fetch(url: str) -> Any:

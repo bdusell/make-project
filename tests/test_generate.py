@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from new_project import generate
-from new_project.pins import Pins, PythonPins
+from make_project import generate
+from make_project.pins import Pins, PythonPins
 
 REPO = Path(__file__).parent.parent
 
@@ -144,7 +144,7 @@ def test_write_and_conflicts(tmp_path: Path) -> None:
 def test_templates_match_this_repository() -> None:
     """This repository uses the setup it generates, so the two must not drift apart."""
     files = generate.render(
-        ['python'], generate.Params('new-project', 'my-container', PINS)
+        ['python'], generate.Params('make-project', 'my-container', PINS)
     )
     shared = [
         path

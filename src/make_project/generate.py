@@ -23,8 +23,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from new_project.names import package_name
-from new_project.pins import Pins
+from make_project.names import package_name
+from make_project.pins import Pins
 
 TEMPLATES_DIR = Path(__file__).parent / 'templates'
 BASE = 'base'

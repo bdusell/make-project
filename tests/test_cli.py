@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from new_project import cli
+from make_project import cli
 from tests.test_generate import PINS
 
 
@@ -112,11 +112,11 @@ def test_merge_writes_new_files_next_to_existing_ones(
     assert (tmp_path / 'README.md').read_text() == 'mine\n'
     assert (tmp_path / 'README.md.new').exists()
     assert (tmp_path / 'scripts/exec.bash').exists()
-    instructions = (tmp_path / 'NEW_PROJECT_MERGE.md').read_text()
+    instructions = (tmp_path / 'MAKE_PROJECT_MERGE.md').read_text()
     assert '`README.md`: merge `README.md.new`' in instructions
     assert 'check_lint.bash' in instructions
     output = capsys.readouterr().out
-    assert 'Follow the instructions in NEW_PROJECT_MERGE.md' in output
+    assert 'Follow the instructions in MAKE_PROJECT_MERGE.md' in output
     assert '  README.md.new' in output
 
 
@@ -124,7 +124,7 @@ def test_merge_skips_files_that_are_identical(tmp_path: Path) -> None:
     assert cli.main([str(tmp_path), '--yes', '--name', 'x']) == 0
     assert cli.main([str(tmp_path), '--yes', '--name', 'x', '--merge']) == 0
     assert not list(tmp_path.rglob('*.new'))
-    assert not (tmp_path / 'NEW_PROJECT_MERGE.md').exists()
+    assert not (tmp_path / 'MAKE_PROJECT_MERGE.md').exists()
 
 
 def test_merge_still_merges_gitignore(tmp_path: Path) -> None:

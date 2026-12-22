@@ -21,6 +21,11 @@ it. Then tell the user to rebuild:
 - On the host: `bash scripts/ensure_container.bash --rebuild --recreate`
 - In VS Code: run "Dev Containers: Rebuild Container".
 
+When you look for a tool for a job, do not settle for whatever is already installed.
+Pick the best tool for the job. If that tool is not installed, ask the user whether you
+may add it to the Dockerfile, and explain why it beats the installed alternatives. Do
+not fall back to a worse tool without asking.
+
 ## Python packages
 
 Use uv, not `pip`. The project's virtual environment is `/workspace/.venv`.

@@ -102,3 +102,44 @@ def test_empty_option_is_an_error(
         cli.main([str(tmp_path), option, value])
     assert exit_info.value.code == 2
     assert f'{option} cannot be empty' in capsys.readouterr().err
+
+
+def test_merge_writes_new_files_next_to_existing_ones(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / 'README.md').write_text('mine\n')
+    assert cli.main([str(tmp_path), '--python', '--yes', '--merge']) == 0
+    assert (tmp_path / 'README.md').read_text() == 'mine\n'
+    assert (tmp_path / 'README.md.new').exists()
+    assert (tmp_path / 'scripts/exec.bash').exists()
+    instructions = (tmp_path / 'NEW_PROJECT_MERGE.md').read_text()
+    assert '`README.md`: merge `README.md.new`' in instructions
+    assert 'check_lint.bash' in instructions
+    output = capsys.readouterr().out
+    assert 'Follow the instructions in NEW_PROJECT_MERGE.md' in output
+    assert '  README.md.new' in output
+
+
+def test_merge_skips_files_that_are_identical(tmp_path: Path) -> None:
+    assert cli.main([str(tmp_path), '--yes', '--name', 'x']) == 0
+    assert cli.main([str(tmp_path), '--yes', '--name', 'x', '--merge']) == 0
+    assert not list(tmp_path.rglob('*.new'))
+    assert not (tmp_path / 'NEW_PROJECT_MERGE.md').exists()
+
+
+def test_merge_still_merges_gitignore(tmp_path: Path) -> None:
+    (tmp_path / '.gitignore').write_text('node_modules/\n')
+    assert cli.main([str(tmp_path), '--yes', '--merge']) == 0
+    text = (tmp_path / '.gitignore').read_text()
+    assert 'node_modules/' in text
+    assert '.claude-config/' in text
+    assert not (tmp_path / '.gitignore.new').exists()
+
+
+def test_merge_and_force_exclude_each_other(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        cli.main([str(tmp_path), '--merge', '--force'])
+    assert exit_info.value.code == 2
+    assert 'not allowed with' in capsys.readouterr().err

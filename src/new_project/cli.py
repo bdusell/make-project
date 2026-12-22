@@ -3,7 +3,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from new_project import generate, git, names, pins
+from new_project import generate, git, merge, names, pins
 
 DESCRIPTION = """Generate a project that runs Claude Code in a Docker container.
 
@@ -52,11 +52,21 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         default=False,
         help='Accept the suggested name without asking.',
     )
-    parser.add_argument(
+    conflict_options = parser.add_mutually_exclusive_group()
+    conflict_options.add_argument(
         '--force',
         action='store_true',
         default=False,
         help='Overwrite files that already exist.',
+    )
+    conflict_options.add_argument(
+        '--merge',
+        action='store_true',
+        default=False,
+        help='Add the setup to an existing project. Create the files that do not'
+        ' exist. For each file that does, write the new version next to it as'
+        f' FILE{merge.NEW_SUFFIX}, and write {merge.MERGE_FILE} with instructions'
+        ' that tell Claude how to merge them.',
     )
     args = parser.parse_args(argv)
     for option in ('name', 'container_name', 'default_branch'):
@@ -104,10 +114,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f'new-project: {error}', file=sys.stderr)
         return 1
 
-    existing = generate.conflicts(files, args.directory)
+    differing: list[str] = []
+    if args.merge:
+        files, differing = merge.plan(files, args.directory)
+        if differing:
+            files[merge.MERGE_FILE] = merge.instructions(differing, features)
+    existing = [] if args.merge else generate.conflicts(files, args.directory)
     if existing and not args.force:
         print(
-            'new-project: these files already exist (use --force to overwrite):',
+            'new-project: these files already exist (use --merge to keep them or'
+            ' --force to overwrite them):',
             file=sys.stderr,
         )
         for path in existing:
@@ -127,4 +143,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         print('  git config core.hooksPath .githooks')
         print('  bash scripts/exec.bash uv lock    # Creates uv.lock; commit it.')
     print('  bash scripts/exec.bash claude')
+    if differing:
+        print(f'  Then tell Claude: Follow the instructions in {merge.MERGE_FILE}.')
+        print()
+        print('These files already existed. Their new versions are next to them:')
+        for path in differing:
+            print(f'  {path}{merge.NEW_SUFFIX}')
     return 0

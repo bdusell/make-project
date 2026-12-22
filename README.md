@@ -53,6 +53,12 @@ Flags will combine when the tool supports more languages.
   you to run `bash scripts/exec.bash uv lock` as a next step.
 - The tool never overwrites existing files unless you pass `--force`. It only adds
   missing lines to an existing `.gitignore`.
+- To add the setup to an existing project, pass `--merge`. The tool creates the files
+  that do not exist. For each file that does exist and differs, it leaves your file
+  alone and writes the new version next to it with a `.new` suffix. It also writes
+  `NEW_PROJECT_MERGE.md`, which tells Claude how to merge each pair. Start Claude and
+  tell it to follow that file. Claude deletes the `.new` files and the instructions
+  when it finishes. `--merge` and `--force` exclude each other.
 
 This repository is itself a project of that kind, so the rest of this file describes the
 generated setup.
